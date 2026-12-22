@@ -44,7 +44,6 @@ void			draw_line(t_env *e, int x, int start, int end)
 {
 	int				i;
 	int				tmpy;
-	int				tmp;
 	double			tmp2;
 
 	i = -1;
@@ -53,10 +52,9 @@ void			draw_line(t_env *e, int x, int start, int end)
 	// (!x) ? text = text / 64 : 0;
 	tmpy = 0;
 	// text = 0;
-	while (++i < start + e->player.z)
+	while (++i < start + e->player.z && i < e->height)
 		put_pxl(e, x, i, e->color_sky);
 	i--;
-	tmp = i;
 	tmp2 = (end - start) / (double)64;
 	// printf("%d\n", text % 64);
 

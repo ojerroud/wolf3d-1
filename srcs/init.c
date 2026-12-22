@@ -21,8 +21,8 @@ static void		init_player(t_env *e)
 	e->player.z = 0;
 	e->player.plane.x = 0;
 	e->player.plane.y = 0.66;
-	e->player.speed_turn = 0.05;
-	e->player.speed_move = 0.1;
+	e->player.speed_turn = 0;
+	e->player.speed_move = 0;
 	e->player.move_up = 0;
 	e->player.move_down = 0;
 	e->player.move_right = 0;
@@ -46,6 +46,7 @@ t_env			init_env(void)
 	e.width = WIDTH;
 	e.height = HEIGHT;
 	init_player(&e);
+	e.last_time = 0;
 	init_mlx(&e);
 	e.color_wall = 0x87591A;
 	e.color_sky = 0x00cdff;

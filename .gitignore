@@ -1,0 +1,9 @@
+Wolf3d
+objs/
+libft/objs/
+libft/libft.a
+minilibx-linux/obj/
+minilibx-linux/Makefile.gen
+minilibx-linux/libmlx*.a
+minilibx-linux/test/mlx-test
+minilibx-linux/test/Makefile.gen

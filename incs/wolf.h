@@ -17,15 +17,30 @@
 # include <mlx.h>
 # include <math.h>
 # include <stdio.h>
+# include <time.h>
+# include <unistd.h>
+
+# define MOVE_SPEED		3.0
+# define TURN_SPEED		2.5
+# define FRAME_TIME		(1.0 / 60.0)
+# define MAX_DT			0.1
 
 # define WIDTH 800
 # define HEIGHT 600
 
-# define KEY_UP 13
-# define KEY_LEFT 0
-# define KEY_RIGHT 2
-# define KEY_DOWN 1
-# define KEY_ESC 53
+# ifdef __linux__
+#  define KEY_UP 122
+#  define KEY_LEFT 113
+#  define KEY_RIGHT 100
+#  define KEY_DOWN 115
+#  define KEY_ESC 65307
+# else
+#  define KEY_UP 13
+#  define KEY_LEFT 0
+#  define KEY_RIGHT 2
+#  define KEY_DOWN 1
+#  define KEY_ESC 53
+# endif
 
 # define KEY_PRESS_MASK (1L<<0)
 # define KEY_PRESS 2
@@ -119,6 +134,7 @@ typedef struct		s_env
 	unsigned int	color_sky;
 	unsigned int	color_ground;
 	char			**xpm_data;
+	double			last_time;
 	int				width2;
 	int				height2;
 	void			*test;
@@ -128,10 +144,10 @@ typedef struct		s_env
 	t_text			text4;
 }					t_env;
 
-int					loop_hook(t_env *e);
+int					loop_hook(void *param);
 int					open_file(t_env *e, char *f);
-int					key_hook(int k, t_env *e);
-int					key_press(int k, t_env *e);
+int					key_hook(int k, void *param);
+int					key_press(int k, void *param);
 int					key_release(int k, t_env *e);
 t_env				init_env(void);
 void				draw_line(t_env *e, int x, int start, int end);
@@ -143,7 +159,7 @@ void				move_down(t_env *e);
 void				error_map(void);
 void				error_arg(void);
 void				error_malloc(void);
-int					red_cross(int i);
+int					red_cross(void *param);
 int					next_color(t_env *e, int texture_code);
 void				texture(t_text *text, char *xpm);
 #endif

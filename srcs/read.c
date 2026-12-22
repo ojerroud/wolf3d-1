@@ -23,7 +23,7 @@ static void		read_pos(int fd, t_env *e)
 		error_map();
 	line_split = ft_strsplit(line, ' ');
 	ft_strdel(&line);
-	while (line_split[++i] != '\0')
+	while (line_split[++i] != NULL)
 		;
 	if (i != 4)
 		error_map();
@@ -36,7 +36,7 @@ static void		read_pos(int fd, t_env *e)
 			e->player.pos.y >= e->map_width)
 		error_map();
 	i = -1;
-	while (line_split[++i] != '\0')
+	while (line_split[++i] != NULL)
 		ft_strdel(&line_split[i]);
 	free(line_split);
 }
@@ -52,7 +52,7 @@ static void		read_line(char *line, int y, int **map, t_env *e)
 	line_split = ft_strsplit(line, ' ');
 	ft_strdel(&line);
 	map[y] = (int *)malloc(sizeof(int) * e->width);
-	while (line_split[++x] != '\0')
+	while (line_split[++x] != NULL)
 	{
 		if (!(line_split[x][0] >= '0' && line_split[x][0] <= '9'
 					&& ft_atoi(line_split[x]) >= 0 && x < e->map_width))

@@ -12,11 +12,19 @@
 
 NAME = Wolf3d
 
-CC = clang
+CC = cc
 
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -std=gnu17
 
-MLXFLAGS = -lmlx -framework OpenGL -framework AppKit
+UNAME_S := $(shell uname -s)
+
+ifeq ($(UNAME_S),Linux)
+	MLX_DIR = minilibx-linux
+	MLXFLAGS = -L$(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
+else
+	MLX_DIR = minilibx
+	MLXFLAGS = -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+endif
 
 SRC_DIR = srcs
 
@@ -24,9 +32,7 @@ INC_DIR = incs
 
 OBJ_DIR = objs
 
-LIBS = -I minilibx \
-	   -I libft \
-	   -L./libft/ -lft
+LIBS = -L./libft/ -lft
 
 SRC = draw.c \
 	  error.c \
@@ -47,16 +53,16 @@ objs :
 
 $(NAME): $(OBJ)
 	@make -C libft/
-	@make -C minilibx
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -I $(INC_DIR) $(MLXFLAGS) $(LIBS) #-g -fsanitize=address
+	@make -C $(MLX_DIR)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) $(LIBS) $(MLXFLAGS) #-g -fsanitize=address
 	@echo "Wolf3d Done"
 
-objs/%.o: $(SRC_DIR)/%.c
-	@$(CC) $(CFLAGS) -I $(INC_DIR) -o $@ -c $<
+objs/%.o: $(SRC_DIR)/%.c $(INC_DIR)/wolf.h
+	@$(CC) $(CFLAGS) -I $(MLX_DIR) -I $(INC_DIR) -o $@ -c $<
 
 clean:
 	@make -C libft/ clean
-	@make -C minilibx/ clean
+	@make -C $(MLX_DIR) clean
 	@rm -rf objs
 
 fclean: clean

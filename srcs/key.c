@@ -12,8 +12,40 @@
 
 #include "wolf.h"
 
-int		loop_hook(t_env *e)
+static double	now(void)
 {
+	struct timespec	ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return (ts.tv_sec + ts.tv_nsec / 1e9);
+}
+
+static void		update_speed(t_env *e)
+{
+	double	t;
+	double	dt;
+
+	t = now();
+	dt = t - e->last_time;
+	if (dt < FRAME_TIME)
+	{
+		usleep((FRAME_TIME - dt) * 1e6);
+		t = now();
+		dt = t - e->last_time;
+	}
+	if (e->last_time == 0 || dt > MAX_DT)
+		dt = MAX_DT;
+	e->last_time = t;
+	e->player.speed_move = MOVE_SPEED * dt;
+	e->player.speed_turn = TURN_SPEED * dt;
+}
+
+int		loop_hook(void *param)
+{
+	t_env	*e;
+
+	e = param;
+	update_speed(e);
 	if (e->player.move_up)
 		move_up(e);
 	if (e->player.move_down)
@@ -28,9 +60,10 @@ int		loop_hook(t_env *e)
 	return (0);
 }
 
-int		red_cross(int i)
+int		red_cross(void *param)
 {
-	exit(i);
+	(void)param;
+	exit(0);
 }
 
 void	key_move(int k, t_env *e)
@@ -50,14 +83,14 @@ void	key_move(int k, t_env *e)
 	}
 }
 
-int		key_press(int k, t_env *e)
+int		key_press(int k, void *param)
 {
-	key_move(k, e);
+	key_move(k, param);
 	return (0);
 }
 
-int		key_hook(int k, t_env *e)
+int		key_hook(int k, void *param)
 {
-	key_move(k, e);
+	key_move(k, param);
 	return (0);
 }

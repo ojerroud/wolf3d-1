@@ -14,11 +14,17 @@
 
 static void		ray_draw(t_env *e, int x)
 {
+	double	dheight;
 	int		height;
 	int		start;
 	int		end;
 
-	height = (int)(e->height / e->ray.dist);
+	dheight = e->height / e->ray.dist;
+	if (!(dheight > 0))
+		dheight = 0;
+	if (dheight > 2 * e->height)
+		dheight = 2 * e->height;
+	height = (int)dheight;
 	start = -height / 2 + e->height / 2;
 	if (start < 0)
 		start = 0;
